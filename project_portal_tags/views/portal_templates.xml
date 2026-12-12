@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_tags_badges" name="Portal task tags">
+        <t t-foreach="task.sudo().tag_ids" t-as="tag">
+            <span t-attf-class="badge rounded-pill o_tag o_badge_color_#{tag.color} ms-1 text-nowrap"
+                  t-out="tag.name"/>
+        </t>
+    </template>
+
+    <!-- list: after the task name -->
+    <template id="portal_tasks_list_tags" inherit_id="project.portal_tasks_list">
+        <xpath expr="//a[span[@t-field='task.name']]" position="after">
+            <t t-call="project_portal_tags.portal_tags_badges"/>
+        </xpath>
+    </template>
+
+    <!-- task page: next to the title -->
+    <template id="portal_my_task_tags" inherit_id="project.portal_my_task">
+        <xpath expr="//h3[span[@t-field='task.name']]" position="inside">
+            <t t-call="project_portal_tags.portal_tags_badges"/>
+        </xpath>
+    </template>
+</odoo>

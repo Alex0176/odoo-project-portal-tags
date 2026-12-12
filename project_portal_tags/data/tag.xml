@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="tag_waiting_customer" model="project.tags">
+        <field name="name">Waiting for customer</field>
+        <field name="color">1</field>
+    </record>
+</odoo>
