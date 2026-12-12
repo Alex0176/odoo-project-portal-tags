@@ -20,6 +20,9 @@ class TestPortalTags(HttpCase):
         listing = self.url_open("/my/tasks").text
         self.assertIn("Send us the access data", listing)
         self.assertTrue("Waiting for customer" in listing or "Wartet auf Kunde" in listing)
+        # the tag comes before the name (a long name is cut with an ellipsis)
+        cut = "Wartet auf Kunde" if "Wartet auf Kunde" in listing else "Waiting for customer"
+        self.assertLess(listing.index(cut), listing.index("Send us the access data"))
 
     def test_tag_is_translated(self):
         tag = self.env.ref("project_portal_tags.tag_waiting_customer")

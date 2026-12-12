@@ -9,7 +9,7 @@ A tag 'Waiting for customer' (red) is created: whoever from the customer side op
 which tasks are waiting for them, no matter which employee of the customer it is. Tags are shown as they are
 named, so only give tags names that are meant for the customer.
 """,
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Services/Project",
     "author": "Biricon IT Services GmbH",
     "website": "https://www.biricon.eu",

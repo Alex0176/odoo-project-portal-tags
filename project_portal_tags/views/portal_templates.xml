@@ -7,9 +7,9 @@
         </t>
     </template>
 
-    <!-- list: after the task name -->
+    <!-- list: BEFORE the task name, the cell cuts long names with an ellipsis and would hide a tag behind it -->
     <template id="portal_tasks_list_tags" inherit_id="project.portal_tasks_list">
-        <xpath expr="//a[span[@t-field='task.name']]" position="after">
+        <xpath expr="//a[span[@t-field='task.name']]" position="before">
             <t t-call="project_portal_tags.portal_tags_badges"/>
         </xpath>
     </template>
