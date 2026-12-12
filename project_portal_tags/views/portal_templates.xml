@@ -14,6 +14,29 @@
         </xpath>
     </template>
 
+    <!-- list: the name gets all the room that is left (the portal cuts every cell at 10rem), the assignees are
+         shown as initials with the full name as a tooltip and stay next to the next column -->
+    <template id="portal_tasks_list_compact" inherit_id="project.portal_tasks_list" priority="20">
+        <xpath expr="//thead/tr/th[2]/following-sibling::th[1]" position="replace">
+            <th class="o_ppt_assignees text-end"><i class="fa fa-user" title="Assignees" role="img" aria-label="Assignees"/></th>
+        </xpath>
+        <xpath expr="//tbody//td[t[@t-set='assignees']]" position="replace">
+            <td class="o_ppt_assignees text-end">
+                <t t-set="assignees" t-value="task.sudo().user_ids"/>
+                <t t-foreach="assignees[:3]" t-as="assignee">
+                    <t t-set="words" t-value="(assignee.name or '?').split()"/>
+                    <span class="badge rounded-pill text-bg-secondary ms-1" t-att-title="assignee.name"
+                          t-out="(words[0][:1] + (words[-1][:1] if len(words) &gt; 1 else '')).upper()"/>
+                </t>
+                <span t-if="len(assignees) &gt; 3" class="badge rounded-pill bg-light text-dark ms-1"
+                      t-att-title="'\n'.join(assignees.mapped('name'))">+<t t-out="len(assignees) - 3"/></span>
+            </td>
+        </xpath>
+        <xpath expr="//tbody//td[a[span[@t-field='task.name']]]" position="attributes">
+            <attribute name="class">o_ppt_name</attribute>
+        </xpath>
+    </template>
+
     <!-- task page: next to the title -->
     <template id="portal_my_task_tags" inherit_id="project.portal_my_task">
         <xpath expr="//h3[span[@t-field='task.name']]" position="inside">

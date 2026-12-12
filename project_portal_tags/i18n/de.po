@@ -11,3 +11,8 @@ msgstr ""
 #: model:project.tags,name:project_portal_tags.tag_waiting_customer
 msgid "Waiting for customer"
 msgstr "Wartet auf Kunde"
+
+#. module: project_portal_tags
+#: model_terms:ir.ui.view,arch_db:project_portal_tags.portal_tasks_list_compact
+msgid "Assignees"
+msgstr "Zugewiesen an"

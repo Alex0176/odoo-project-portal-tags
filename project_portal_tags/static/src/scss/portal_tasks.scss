@@ -1,0 +1,14 @@
+// The portal table cuts every cell at 10rem. The task name takes all the room that is left, the
+// assignees (initials) stay as narrow as their content.
+.o_portal_my_doc_table {
+    // max-width 0 + width 100%: the cell takes exactly the room that is left and cuts only what does not fit
+    td.o_ppt_name {
+        max-width: 0;
+        width: 100%;
+    }
+    td.o_ppt_assignees, th.o_ppt_assignees {
+        width: 1%;
+        max-width: none;
+        overflow: visible;
+    }
+}

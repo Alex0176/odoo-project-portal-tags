@@ -9,13 +9,14 @@ A tag 'Waiting for customer' (red) is created: whoever from the customer side op
 which tasks are waiting for them, no matter which employee of the customer it is. Tags are shown as they are
 named, so only give tags names that are meant for the customer.
 """,
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.1.0",
     "category": "Services/Project",
     "author": "Biricon IT Services GmbH",
     "website": "https://www.biricon.eu",
     "license": "AGPL-3",
     "depends": ["project"],
     "data": ["data/tag.xml", "views/portal_templates.xml"],
+    "assets": {"web.assets_frontend": ["project_portal_tags/static/src/scss/portal_tasks.scss"]},
     "installable": True,
     "application": False,
 }
